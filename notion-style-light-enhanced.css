@@ -104,9 +104,7 @@
   --paragraph-spacing: 19.2px;
 
   /* ---- Layout ---- */
-  --document-padding-x: 10ch;
   --document-padding-x: clamp(32px, 7vw, 96px);
-  --main-content-max-width: 90%;
   --main-content-max-width: 960px;
   --border-radius: 2px;
   --border-radius-lg: 4px;
@@ -892,11 +890,6 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
 .md-alert-warning::before { content: '\203C'; font-style: normal; }
 .md-alert-caution::before { content: '\D7'; font-style: normal; }
 
-.md-alert-title {
-  color: var(--alert-accent);
-  font-weight: 600;
-}
-
 .md-alert-text-container {
   height: auto;
   margin: 0;
@@ -909,6 +902,8 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   height: auto;
   margin: 0 0 6px;
   padding: 0;
+  color: var(--alert-accent);
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -1722,7 +1717,10 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 }
 
 #file-library-list .file-list-item.active { padding: 6px 12px; }
-#file-library-search-result .ty-search-item.active { padding: 6px 12px 6px 0; }
+#file-library-search-result .ty-search-item.active {
+  padding: 6px 12px 6px 0;
+  color: var(--fg-color);
+}
 
 #file-library-list .file-list-item:first-of-type.active,
 #file-library-search-result .ty-search-item:first-of-type.active {
@@ -1735,8 +1733,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   background: var(--active-file-bg-color);
   border-color: var(--border-color);
 }
-
-#file-library-search-result .ty-search-item.active { color: var(--fg-color); }
 
 #file-library-search-result .ty-search-item.active .ty-search-item-line {
   white-space: normal;
@@ -2253,8 +2249,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     transform: none;
   }
 
-  #write a { will-change: auto; }
-
   /* Pagination and page flow */
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid;
@@ -2287,6 +2281,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     color: var(--link-color);
     border: none;
     background: none;
+    will-change: auto;
   }
 
   #write abbr[title] {
@@ -2410,16 +2405,9 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   /* Media and blockquotes */
   #write img {
     max-width: 100%;
-    page-break-inside: avoid;
-    break-inside: avoid;
     display: block;
     margin: 16px auto;
-  }
-
-  #write img { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-
-  #write blockquote {
-    page-break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
 
   #write .md-alert::before,
