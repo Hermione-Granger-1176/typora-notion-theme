@@ -2426,27 +2426,37 @@ body.typora-export { background: transparent; }
   }
 
   .typora-export .md-diagram-panel {
-    background: var(--print-diagram-bg) !important;
+    background: transparent !important;
     border: none !important;
-    border-radius: 4px;
     box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .typora-export .md-diagram-panel svg,
+  .typora-export .md-diagram-panel svg foreignObject {
+    overflow: visible !important;
+  }
+
+  /* Mermaid draws with --mermaid-theme, so its panel takes the theme's print
+     colors. flowchart.js and js-sequence-diagram keep their own colors and size. */
+  .typora-export .md-diagram-panel[lang="mermaid"] {
+    background: var(--print-diagram-bg) !important;
+    border-radius: 4px;
     padding: var(--print-diagram-padding) !important;
   }
 
-  .typora-export .md-diagram-panel svg {
+  .typora-export .md-diagram-panel[lang="mermaid"] svg {
     width: 100% !important;
     height: auto !important;
-    overflow: visible !important;
   }
 
   /* Sequence numbers sit on Mermaid's own contrasting circles. */
-  .typora-export .md-diagram-panel svg text:not(.sequenceNumber),
-  .typora-export .md-diagram-panel svg tspan {
+  .typora-export .md-diagram-panel[lang="mermaid"] svg text:not(.sequenceNumber),
+  .typora-export .md-diagram-panel[lang="mermaid"] svg tspan {
     fill: var(--print-diagram-text) !important;
   }
 
-  .typora-export .md-diagram-panel svg foreignObject {
-    overflow: visible !important;
+  .typora-export .md-diagram-panel[lang="mermaid"] svg foreignObject {
     color: var(--print-diagram-text);
   }
 
