@@ -842,7 +842,6 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   position: relative;
 }
 
-.md-alert::before,
 .admonition::before {
   content: 'i';
   position: absolute;
@@ -881,11 +880,8 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   --alert-surface: var(--alert-caution-bg);
 }
 
-.md-alert-note::before { content: 'i'; }
-.md-alert-tip::before { content: '*'; font-style: normal; }
-.md-alert-important::before { content: '!'; }
-.md-alert-warning::before { content: '\203C'; font-style: normal; }
-.md-alert-caution::before { content: '\D7'; font-style: normal; }
+/* Typora draws its own icon in .md-alert-text, so alerts need no glyph gutter. */
+.md-alert { padding-left: 20px; }
 
 .md-alert-text-container {
   height: auto;
@@ -1484,6 +1480,8 @@ mark.gray   { background-color: var(--mark-gray-bg);   color: var(--mark-gray-co
   .admonition {
     padding: 14px 16px 14px 42px;
   }
+
+  .md-alert { padding-left: 16px; }
 
   #write td,
   #write th {
