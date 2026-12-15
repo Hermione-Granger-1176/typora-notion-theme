@@ -287,6 +287,9 @@
 
   /* ---- Mermaid diagrams ---- */
   --mermaid-flowchart-curve: basis;
+  --mermaid-font-family: "trebuchet ms", verdana, arial, sans-serif;
+  --mermaid-sequence-numbers: off;
+  --mermaid--gantt-left-padding: 75;
   --mermaid-theme: dark;
   --mermaid-node-fill: rgb(31, 32, 32);
   --mermaid-node-stroke: rgb(129, 177, 219);
@@ -308,12 +311,6 @@
   --mermaid-task-fill: rgb(74, 109, 140);
   --mermaid-task-stroke: rgb(129, 177, 219);
   --mermaid-task-text: rgb(255, 255, 255);
-  --mermaid-active-task: rgb(90, 138, 181);
-  --mermaid-done-fill: rgb(58, 58, 58);
-  --mermaid-done-stroke: rgb(102, 102, 102);
-  --mermaid-crit-fill: rgb(204, 102, 102);
-  --mermaid-crit-stroke: rgb(187, 68, 68);
-  --mermaid-today-marker: rgb(255, 102, 102);
   --mermaid-slice-stroke: rgb(31, 32, 32);
 
   /* ---- Performance ---- */
@@ -1963,7 +1960,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 .mermaid .nodeLabel,
 .mermaid .label {
   color: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .node .label div { color: var(--mermaid-text-color); }
@@ -2010,7 +2007,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 
 .mermaid text.actor > tspan {
   fill: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .actor-line { stroke: var(--mermaid-actor-line); stroke-width: 0.5px; }
@@ -2023,7 +2020,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 
 .mermaid .messageText {
   fill: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .loopText,
@@ -2087,7 +2084,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   ry: 10px;
 }
 
-.mermaid .entityLabel { fill: var(--mermaid-text-color); }
 .mermaid .relationshipLine { stroke: var(--mermaid-edge-color); }
 .mermaid .relationshipLabel { fill: var(--mermaid-text-color); }
 
@@ -2101,11 +2097,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 .mermaid .taskTextOutsideRight,
 .mermaid .taskTextOutsideLeft { fill: var(--mermaid-text-color); }
 
-.mermaid .activeTask { fill: var(--mermaid-active-task); }
-.mermaid .doneTask { fill: var(--mermaid-done-fill); stroke: var(--mermaid-done-stroke); }
-.mermaid .critTask { fill: var(--mermaid-crit-fill); stroke: var(--mermaid-crit-stroke); }
-.mermaid .todayMarker { stroke: var(--mermaid-today-marker); stroke-width: 2px; }
-
 /* Pie charts */
 .mermaid .pieTitleText { fill: var(--mermaid-text-color); font-size: 25px; }
 .mermaid .slice { stroke: var(--mermaid-slice-stroke); stroke-width: 2px; }
@@ -2118,15 +2109,8 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 /* Mindmaps */
 .mermaid .mindmap-node rect { fill: var(--mermaid-node-fill); stroke: var(--mermaid-node-stroke); }
 .mermaid .mindmap-node text { fill: var(--mermaid-text-color); }
-.mermaid .mindmap-edge { stroke: var(--mermaid-node-stroke); }
 
-/* Journey diagrams */
-.mermaid .journey-section rect { fill: var(--mermaid-node-fill); stroke: var(--mermaid-node-stroke); }
-
-.mermaid .journey-section text,
-.mermaid .journey-task text { fill: var(--mermaid-text-color); }
-
-.mermaid text { font-family: "trebuchet ms", verdana, arial, sans-serif; }
+.mermaid text { font-family: var(--mermaid-font-family); }
 .md-diagram-panel svg { max-width: 100%; height: auto; }
 
 /* =========================================================================
