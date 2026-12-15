@@ -2151,6 +2151,8 @@ body.typora-export { background: transparent; }
     --code-base-color: var(--print-code-color);
     --code-border-color: var(--print-border-color);
     --frontmatter-border: var(--print-border-color);
+    --frontmatter-key-color: rgb(11, 108, 201);
+    --frontmatter-value-color: rgb(34, 134, 58);
     --blockquote-bg: var(--print-blockquote-bg);
     --blockquote-color: var(--print-blockquote-color);
     --blockquote-shadow: none;
@@ -2416,6 +2418,8 @@ body.typora-export { background: transparent; }
     display: none;
   }
 
+  #write .admonition { padding-left: 20px; }
+
   #write hr::before { display: none; }
 
   /* Mermaid export rendering */
@@ -2450,9 +2454,9 @@ body.typora-export { background: transparent; }
     height: auto !important;
   }
 
-  /* Sequence numbers sit on Mermaid's own contrasting circles. */
-  .typora-export .md-diagram-panel[lang="mermaid"] svg text:not(.sequenceNumber),
-  .typora-export .md-diagram-panel[lang="mermaid"] svg tspan {
+  /* Sequence numbers and git branch names sit on Mermaid's own contrasting fills. */
+  .typora-export .md-diagram-panel[lang="mermaid"] svg text:not(.sequenceNumber, .branchLabel text),
+  .typora-export .md-diagram-panel[lang="mermaid"] svg tspan:not(.branchLabel tspan) {
     fill: var(--print-diagram-text) !important;
   }
 
@@ -2648,6 +2652,9 @@ s, del, .del {
   border-top: 1px solid var(--border-color);
   color: var(--footnote-list-color);
 }
+
+/* The area's top border already separates footnotes from the text. */
+.typora-export #write .footnotes-area > hr { display: none; }
 
 .typora-export #write .footnote-line {
   margin: 4px 0;
