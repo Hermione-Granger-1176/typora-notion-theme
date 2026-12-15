@@ -104,9 +104,7 @@
   --paragraph-spacing: 19.2px;
 
   /* ---- Layout ---- */
-  --document-padding-x: 10ch;
   --document-padding-x: clamp(32px, 7vw, 96px);
-  --main-content-max-width: 90%;
   --main-content-max-width: 960px;
   --border-radius: 2px;
   --border-radius-lg: 4px;
@@ -286,9 +284,15 @@
   --print-details-bg: rgb(250, 250, 250);
   --print-code-color: rgb(36, 41, 46);
   --print-link-color: rgb(43, 115, 217);
+  --print-diagram-bg: rgb(25, 25, 25);
+  --print-diagram-padding: 12px;
+  --print-diagram-text: rgb(238, 238, 238);
 
   /* ---- Mermaid diagrams ---- */
   --mermaid-flowchart-curve: basis;
+  --mermaid-font-family: "trebuchet ms", verdana, arial, sans-serif;
+  --mermaid-sequence-numbers: off;
+  --mermaid--gantt-left-padding: 75;
   --mermaid-theme: dark;
   --mermaid-node-fill: rgb(31, 32, 32);
   --mermaid-node-stroke: rgb(129, 177, 219);
@@ -310,12 +314,6 @@
   --mermaid-task-fill: rgb(74, 109, 140);
   --mermaid-task-stroke: rgb(129, 177, 219);
   --mermaid-task-text: rgb(255, 255, 255);
-  --mermaid-active-task: rgb(90, 138, 181);
-  --mermaid-done-fill: rgb(58, 58, 58);
-  --mermaid-done-stroke: rgb(102, 102, 102);
-  --mermaid-crit-fill: rgb(204, 102, 102);
-  --mermaid-crit-stroke: rgb(187, 68, 68);
-  --mermaid-today-marker: rgb(255, 102, 102);
   --mermaid-slice-stroke: rgb(31, 32, 32);
 
   /* ---- Performance ---- */
@@ -847,7 +845,6 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   position: relative;
 }
 
-.md-alert::before,
 .admonition::before {
   content: 'i';
   position: absolute;
@@ -886,16 +883,8 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   --alert-surface: var(--alert-caution-bg);
 }
 
-.md-alert-note::before { content: 'i'; }
-.md-alert-tip::before { content: '*'; font-style: normal; }
-.md-alert-important::before { content: '!'; }
-.md-alert-warning::before { content: '\203C'; font-style: normal; }
-.md-alert-caution::before { content: '\D7'; font-style: normal; }
-
-.md-alert-title {
-  color: var(--alert-accent);
-  font-weight: 600;
-}
+/* Typora draws its own icon in .md-alert-text, so alerts need no glyph gutter. */
+.md-alert { padding-left: 20px; }
 
 .md-alert-text-container {
   height: auto;
@@ -909,6 +898,8 @@ ol ol ol { counter-reset: sub-sub-counter; list-style-type: lower-roman; }
   height: auto;
   margin: 0 0 6px;
   padding: 0;
+  color: var(--alert-accent);
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -1493,6 +1484,8 @@ mark.gray   { background-color: var(--mark-gray-bg);   color: var(--mark-gray-co
     padding: 14px 16px 14px 42px;
   }
 
+  .md-alert { padding-left: 16px; }
+
   #write td,
   #write th {
     min-width: 96px;
@@ -1722,7 +1715,10 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 }
 
 #file-library-list .file-list-item.active { padding: 6px 12px; }
-#file-library-search-result .ty-search-item.active { padding: 6px 12px 6px 0; }
+#file-library-search-result .ty-search-item.active {
+  padding: 6px 12px 6px 0;
+  color: var(--fg-color);
+}
 
 #file-library-list .file-list-item:first-of-type.active,
 #file-library-search-result .ty-search-item:first-of-type.active {
@@ -1735,8 +1731,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   background: var(--active-file-bg-color);
   border-color: var(--border-color);
 }
-
-#file-library-search-result .ty-search-item.active { color: var(--fg-color); }
 
 #file-library-search-result .ty-search-item.active .ty-search-item-line {
   white-space: normal;
@@ -1967,7 +1961,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 .mermaid .nodeLabel,
 .mermaid .label {
   color: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .node .label div { color: var(--mermaid-text-color); }
@@ -2014,7 +2008,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 
 .mermaid text.actor > tspan {
   fill: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .actor-line { stroke: var(--mermaid-actor-line); stroke-width: 0.5px; }
@@ -2027,7 +2021,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 
 .mermaid .messageText {
   fill: var(--mermaid-text-color);
-  font-family: "trebuchet ms", verdana, arial, sans-serif;
+  font-family: var(--mermaid-font-family);
 }
 
 .mermaid .loopText,
@@ -2091,7 +2085,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   ry: 10px;
 }
 
-.mermaid .entityLabel { fill: var(--mermaid-text-color); }
 .mermaid .relationshipLine { stroke: var(--mermaid-edge-color); }
 .mermaid .relationshipLabel { fill: var(--mermaid-text-color); }
 
@@ -2105,11 +2098,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 .mermaid .taskTextOutsideRight,
 .mermaid .taskTextOutsideLeft { fill: var(--mermaid-text-color); }
 
-.mermaid .activeTask { fill: var(--mermaid-active-task); }
-.mermaid .doneTask { fill: var(--mermaid-done-fill); stroke: var(--mermaid-done-stroke); }
-.mermaid .critTask { fill: var(--mermaid-crit-fill); stroke: var(--mermaid-crit-stroke); }
-.mermaid .todayMarker { stroke: var(--mermaid-today-marker); stroke-width: 2px; }
-
 /* Pie charts */
 .mermaid .pieTitleText { fill: var(--mermaid-text-color); font-size: 25px; }
 .mermaid .slice { stroke: var(--mermaid-slice-stroke); stroke-width: 2px; }
@@ -2122,20 +2110,17 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
 /* Mindmaps */
 .mermaid .mindmap-node rect { fill: var(--mermaid-node-fill); stroke: var(--mermaid-node-stroke); }
 .mermaid .mindmap-node text { fill: var(--mermaid-text-color); }
-.mermaid .mindmap-edge { stroke: var(--mermaid-node-stroke); }
 
-/* Journey diagrams */
-.mermaid .journey-section rect { fill: var(--mermaid-node-fill); stroke: var(--mermaid-node-stroke); }
-
-.mermaid .journey-section text,
-.mermaid .journey-task text { fill: var(--mermaid-text-color); }
-
-.mermaid text { font-family: "trebuchet ms", verdana, arial, sans-serif; }
+.mermaid text { font-family: var(--mermaid-font-family); }
 .md-diagram-panel svg { max-width: 100%; height: auto; }
 
 /* =========================================================================
    9. Utilities & Export
    ========================================================================= */
+
+/* Typora paints the PDF header and footer margins with the export body's
+   screen background, so keep it transparent and let html carry the color. */
+body.typora-export { background: transparent; }
 
 @media print {
 
@@ -2166,6 +2151,8 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     --code-base-color: var(--print-code-color);
     --code-border-color: var(--print-border-color);
     --frontmatter-border: var(--print-border-color);
+    --frontmatter-key-color: rgb(11, 108, 201);
+    --frontmatter-value-color: rgb(34, 134, 58);
     --blockquote-bg: var(--print-blockquote-bg);
     --blockquote-color: var(--print-blockquote-color);
     --blockquote-shadow: none;
@@ -2220,6 +2207,17 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     --mark-brown-color: rgb(55, 53, 47);
     --mark-gray-bg: rgb(235, 236, 237);
     --mark-gray-color: rgb(55, 53, 47);
+    --checkbox-border: rgba(55, 53, 47, 0.3);
+    --checkbox-done-color: rgba(115, 113, 109, 0.7);
+    --checkbox-done-strike: rgba(115, 113, 109, 0.5);
+    --list-marker-l2: rgba(55, 53, 47, 0.62);
+    --list-marker-l3: rgba(55, 53, 47, 0.45);
+    --kbd-bg-top: rgb(255, 255, 255);
+    --kbd-bg-bottom: rgb(247, 246, 243);
+    --kbd-border-color: rgb(214, 214, 212);
+    --kbd-text-color: rgb(55, 53, 47);
+    --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 15, 15, 0.08), 0 1px 1px rgba(15, 15, 15, 0.06);
+    --kbd-separator-color: rgb(115, 113, 109);
   }
 
   body {
@@ -2253,8 +2251,6 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     transform: none;
   }
 
-  #write a { will-change: auto; }
-
   /* Pagination and page flow */
   h1, h2, h3, h4, h5, h6 {
     page-break-after: avoid;
@@ -2287,6 +2283,7 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     color: var(--link-color);
     border: none;
     background: none;
+    will-change: auto;
   }
 
   #write abbr[title] {
@@ -2410,16 +2407,9 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   /* Media and blockquotes */
   #write img {
     max-width: 100%;
-    page-break-inside: avoid;
-    break-inside: avoid;
     display: block;
     margin: 16px auto;
-  }
-
-  #write img { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-
-  #write blockquote {
-    page-break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
 
   #write .md-alert::before,
@@ -2427,6 +2417,8 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     content: none;
     display: none;
   }
+
+  #write .admonition { padding-left: 20px; }
 
   #write hr::before { display: none; }
 
@@ -2444,19 +2436,32 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     padding: 0 !important;
   }
 
-  .typora-export .md-diagram-panel svg {
-    width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-
-  .typora-export .md-diagram-panel svg text,
-  .typora-export .md-diagram-panel svg tspan {
-    fill: rgb(17, 17, 17) !important;
-  }
-
+  .typora-export .md-diagram-panel svg,
   .typora-export .md-diagram-panel svg foreignObject {
     overflow: visible !important;
+  }
+
+  /* Mermaid draws with --mermaid-theme, so its panel takes the theme's print
+     colors. flowchart.js and js-sequence-diagram keep their own colors and size. */
+  .typora-export .md-diagram-panel[lang="mermaid"] {
+    background: var(--print-diagram-bg) !important;
+    border-radius: 4px;
+    padding: var(--print-diagram-padding) !important;
+  }
+
+  .typora-export .md-diagram-panel[lang="mermaid"] svg {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Sequence numbers and git branch names sit on Mermaid's own contrasting fills. */
+  .typora-export .md-diagram-panel[lang="mermaid"] svg text:not(.sequenceNumber, .branchLabel text),
+  .typora-export .md-diagram-panel[lang="mermaid"] svg tspan:not(.branchLabel tspan) {
+    fill: var(--print-diagram-text) !important;
+  }
+
+  .typora-export .md-diagram-panel[lang="mermaid"] svg foreignObject {
+    color: var(--print-diagram-text);
   }
 
   /* Hide Typora chrome */
@@ -2647,6 +2652,9 @@ s, del, .del {
   border-top: 1px solid var(--border-color);
   color: var(--footnote-list-color);
 }
+
+/* The area's top border already separates footnotes from the text. */
+.typora-export #write .footnotes-area > hr { display: none; }
 
 .typora-export #write .footnote-line {
   margin: 4px 0;
