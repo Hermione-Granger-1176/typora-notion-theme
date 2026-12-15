@@ -284,6 +284,9 @@
   --print-details-bg: rgb(250, 250, 250);
   --print-code-color: rgb(36, 41, 46);
   --print-link-color: rgb(43, 115, 217);
+  --print-diagram-bg: rgb(25, 25, 25);
+  --print-diagram-padding: 12px;
+  --print-diagram-text: rgb(238, 238, 238);
 
   /* ---- Mermaid diagrams ---- */
   --mermaid-flowchart-curve: basis;
@@ -2115,6 +2118,10 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
    9. Utilities & Export
    ========================================================================= */
 
+/* Typora paints the PDF header and footer margins with the export body's
+   screen background, so keep it transparent and let html carry the color. */
+body.typora-export { background: transparent; }
+
 @media print {
 
   /* Print foundation */
@@ -2198,6 +2205,17 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     --mark-brown-color: rgb(55, 53, 47);
     --mark-gray-bg: rgb(235, 236, 237);
     --mark-gray-color: rgb(55, 53, 47);
+    --checkbox-border: rgba(55, 53, 47, 0.3);
+    --checkbox-done-color: rgba(115, 113, 109, 0.7);
+    --checkbox-done-strike: rgba(115, 113, 109, 0.5);
+    --list-marker-l2: rgba(55, 53, 47, 0.62);
+    --list-marker-l3: rgba(55, 53, 47, 0.45);
+    --kbd-bg-top: rgb(255, 255, 255);
+    --kbd-bg-bottom: rgb(247, 246, 243);
+    --kbd-border-color: rgb(214, 214, 212);
+    --kbd-text-color: rgb(55, 53, 47);
+    --kbd-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 15, 15, 0.08), 0 1px 1px rgba(15, 15, 15, 0.06);
+    --kbd-separator-color: rgb(115, 113, 109);
   }
 
   body {
@@ -2408,10 +2426,11 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
   }
 
   .typora-export .md-diagram-panel {
-    background: transparent !important;
+    background: var(--print-diagram-bg) !important;
     border: none !important;
+    border-radius: 4px;
     box-shadow: none !important;
-    padding: 0 !important;
+    padding: var(--print-diagram-padding) !important;
   }
 
   .typora-export .md-diagram-panel svg {
@@ -2420,13 +2439,15 @@ li>.outline-item-active { background: var(--active-file-bg-color); }
     overflow: visible !important;
   }
 
-  .typora-export .md-diagram-panel svg text,
+  /* Sequence numbers sit on Mermaid's own contrasting circles. */
+  .typora-export .md-diagram-panel svg text:not(.sequenceNumber),
   .typora-export .md-diagram-panel svg tspan {
-    fill: rgb(17, 17, 17) !important;
+    fill: var(--print-diagram-text) !important;
   }
 
   .typora-export .md-diagram-panel svg foreignObject {
     overflow: visible !important;
+    color: var(--print-diagram-text);
   }
 
   /* Hide Typora chrome */
